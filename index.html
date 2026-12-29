@@ -69,13 +69,13 @@ button{background:var(--accent);border:0;color:#14100a;font-weight:700;padding:1
 <body>
 <div class="wrap">
 <header>
-  <span class="badge">TEACHER DASHBOARD · LIVE YOUTUBE DATA</span>
+  <span class="badge">MY CHANNELS · LIVE YOUTUBE DATA</span>
   <h1>My Channels Dashboard</h1>
   <p class="sub">All my YouTube channels in one place — live subscribers, views, videos and growth, whichever email owns the channel.</p>
 </header>
 
 <section class="totals">
-  <div class="total"><b id="t-channels">8</b><span id="t-channels-l">Student channels</span></div>
+  <div class="total"><b id="t-channels">8</b><span id="t-channels-l">My channels</span></div>
   <div class="total"><b id="t-subs">…</b><span id="t-subs-l">Total subscribers</span></div>
   <div class="total"><b id="t-views">…</b><span id="t-views-l">Total views</span></div>
   <div class="total"><b id="t-videos">…</b><span id="t-videos-l">Videos published</span></div>
@@ -152,7 +152,7 @@ function load(){
    .then(function(r){return r.json()})
    .then(function(d){DATA[i]=d;ts+=d.subs||0;tv+=d.total_views||0;td+=d.video_count||0;})
    .catch(function(){DATA[i]={error:true}})
-   .finally(function(){done++;if(done===STUDENTS.length){render();document.getElementById("t-subs").textContent=fmt(ts);document.getElementById("t-views").textContent=fmt(tv);document.getElementById("t-videos").textContent=fmt(td);document.getElementById("updated").textContent="Last updated: "+new Date().toLocaleString();}});
+   .finally(function(){done++;if(done===STUDENTS.length){render();document.getElementById("t-channels").textContent=STUDENTS.length;document.getElementById("t-subs").textContent=fmt(ts);document.getElementById("t-views").textContent=fmt(tv);document.getElementById("t-videos").textContent=fmt(td);document.getElementById("updated").textContent="Last updated: "+new Date().toLocaleString();}});
  });
 }
 function render(){
